@@ -1,0 +1,42 @@
+{
+  "engine": "Kokoro-82M via sherpa-onnx 1.13.8",
+  "model": "kokoro-multi-lang-v1_0",
+  "archive_sha256": "60703707bc05ccd48d60e1eb723f38b07d6e474795a0b6a588d7220400e0f7a4",
+  "language": "es",
+  "speakers": {
+    "dora": {
+      "name": "ef_dora",
+      "sid": 28
+    },
+    "alex": {
+      "name": "em_alex",
+      "sid": 29
+    }
+  },
+  "files": {
+    "alex_discovery.wav": {
+      "sha256": "a0662a90528f1e9e8fb58fa287ebfecd0eb6f56e18545080043ea5e307f44bec",
+      "duration_seconds": 10.425
+    },
+    "alex_familiar.wav": {
+      "sha256": "d6663f3e9b0f3deadb8f340c97b1acb7265cf3eae0587fb2f2bee5e637dfd112",
+      "duration_seconds": 8.892
+    },
+    "alex_intro.wav": {
+      "sha256": "b4f0d6762b7083a8072a48c54444a9ad2a6bda0fc5acc6e36cbb7e876fd90295",
+      "duration_seconds": 9.919
+    },
+    "dora_discovery.wav": {
+      "sha256": "e5262ba369b68e5ba32122dd94c7a7584ab3f5a8d6fa0e141c35ef51071dc769",
+      "duration_seconds": 10.056
+    },
+    "dora_familiar.wav": {
+      "sha256": "e4812856b3a92012902b8889b7653a00cd5dd5802a39b11dfb7c9cf2ca13053d",
+      "duration_seconds": 8.254
+    },
+    "dora_intro.wav": {
+      "sha256": "cb840663985376f52af9424a38f3ee7af790a00e4e0ed0ffc09811662227724d",
+      "duration_seconds": 9.355
+    }
+  }
+}

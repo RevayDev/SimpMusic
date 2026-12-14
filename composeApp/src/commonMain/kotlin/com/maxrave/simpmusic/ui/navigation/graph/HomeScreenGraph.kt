@@ -1,6 +1,8 @@
 package com.maxrave.simpmusic.ui.navigation.graph
 
 import androidx.compose.foundation.layout.PaddingValues
+import com.maxrave.simpmusic.ui.navigation.destination.home.DjDestination
+import com.maxrave.simpmusic.ui.screen.other.DjScreen
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.toRoute
@@ -25,6 +27,7 @@ fun NavGraphBuilder.homeScreenGraph(
     innerPadding: PaddingValues,
     navController: NavController,
 ) {
+    screen<DjDestination> { DjScreen(navController, innerPadding) }
     screen<CreditDestination> {
         CreditScreen(
             paddingValues = innerPadding,

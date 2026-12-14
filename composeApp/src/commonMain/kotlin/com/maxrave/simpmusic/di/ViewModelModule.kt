@@ -40,10 +40,12 @@ import com.maxrave.simpmusic.viewModel.SongSelectionViewModel
 import com.maxrave.simpmusic.viewModel.TasteViewModel
 import com.maxrave.simpmusic.viewModel.WrappedViewModel
 import org.koin.core.module.dsl.viewModel
+import com.maxrave.simpmusic.dj.DjSession
 import org.koin.dsl.module
 
 val viewModelModule =
     module {
+        single { DjSession(get(), get(), get(), get(), get(), get()) }
         single {
             SharedViewModel(
                 get(),

@@ -1,5 +1,6 @@
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.ui.screen.other.DjCard
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -114,6 +115,7 @@ fun LibraryTilingBox(
         modifier = Modifier.fillMaxWidth().padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        DjCard(navController)
         val favorite = overview?.favorite
         WideCard(
             title = Res.string.favorite,

@@ -549,6 +549,7 @@ class SharedViewModel(
                                 (sameLiveStream && old.second.songEntity?.videoId == new.second.songEntity?.videoId)
                         }.collectLatest {
                             val nowPlaying = it.second
+                            if (com.maxrave.domain.data.player.LocalDjAudio.isClip(nowPlaying.mediaItem.mediaId)) return@collectLatest
                             val timeline = it.first
                             // Lyrics and canvas both key off the track's length, which a live stream has none of.
                             if (timeline.isLive) return@collectLatest
@@ -899,6 +900,7 @@ class SharedViewModel(
     }
 
     private fun getLikeStatus(videoId: String?) {
+        if (com.maxrave.domain.data.player.LocalDjAudio.isClip(videoId)) return
         // Only the latest track may write: a slower reply for the previous track would otherwise
         // land on this one.
         likeStatusJob?.cancel()
@@ -917,6 +919,7 @@ class SharedViewModel(
         videoId: String,
         duration: Int,
     ) {
+        if (com.maxrave.domain.data.player.LocalDjAudio.isClip(videoId)) return
         Logger.w(tag, "Start getCanvas: $videoId $duration")
 //        canvasJob?.cancel()
         viewModelScope.launch {
@@ -1539,6 +1542,7 @@ class SharedViewModel(
     }
 
     private fun getFormat(mediaId: String?) {
+        if (com.maxrave.domain.data.player.LocalDjAudio.isClip(mediaId)) return
         if (mediaId != _format.value?.videoId && !mediaId.isNullOrEmpty()) {
             _format.value = null
             _extractSource.value = streamRepository.getExtractSource(mediaId)
@@ -1563,6 +1567,7 @@ class SharedViewModel(
     private var songInfoJob: Job? = null
 
     fun getSongInfo(mediaId: String?) {
+        if (com.maxrave.domain.data.player.LocalDjAudio.isClip(mediaId)) return
         songInfoJob?.cancel()
         songInfoJob =
             viewModelScope.launch {
@@ -1922,6 +1927,7 @@ class SharedViewModel(
         song: SongEntity,
         duration: Int,
     ) {
+        if (com.maxrave.domain.data.player.LocalDjAudio.isClip(song.videoId)) return
         lyricsJob?.cancel()
         // A live broadcast has nothing to sync lyrics to — the "duration" mpv reports for it is only
         // its seek window — so no provider is asked. Every caller comes through here.

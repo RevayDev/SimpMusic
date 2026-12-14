@@ -78,6 +78,7 @@ kotlin {
             implementation(koinBom)
         }
         androidMain.dependencies {
+            implementation(files("build/dj-runtime/classes.jar"))
             implementation(libs.commons.io)
             // Was in commonMain; androidx ui-tooling-preview ships no iOS variant.
             implementation(libs.ui.tooling.preview)
@@ -201,6 +202,7 @@ kotlin {
             implementation(libs.kotlin.test)
         }
         jvmMain.dependencies {
+            implementation(files("build/dj-runtime/sherpa-onnx-jvm-1.13.8.jar"))
             implementation(libs.commons.io)
             // Was in commonMain; androidx ui-tooling-preview ships no iOS variant.
             implementation(libs.ui.tooling.preview)

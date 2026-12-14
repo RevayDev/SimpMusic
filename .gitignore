@@ -49,3 +49,5 @@ sentry.properties
 # Conveyor output directory
 /output/
 /.openidea/
+/androidApp/src/main/assets/dj-model/
+/androidApp/src/main/jniLibs/

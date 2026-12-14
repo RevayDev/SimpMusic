@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import com.maxrave.simpmusic.ui.screen.other.DjCard
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -750,6 +751,8 @@ fun HomeScreen(
                 Modifier
                     .then(if (LocalLiquidGlassEnabled.current) Modifier.layerBackdrop(chipBackdrop) else Modifier)
                     .hazeSource(hazeState),
+            // Reserve a real viewport for the fixed filters, including after scrolling or resizing.
+            // A spacer inside the first item scrolls away and lets the DJ card slide under them.
             state = pullToRefreshState,
             onRefresh = onRefresh,
             isRefreshing = isRefreshing,
@@ -789,8 +792,12 @@ fun HomeScreen(
                     }
                     LazyColumn(
                         state = scrollState,
+                        modifier = Modifier.padding(top = with(LocalDensity.current) { topAppBarHeightPx.toDp() }.coerceAtLeast(64.dp)),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
+                        item(key = "personal_dj") {
+                            DjCard(navController, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                        }
                         itemsIndexed(homeShelves, key = { _, item ->
                             item.hashCode().toString() + (mainHomeThumbnail ?: "nothumb")
                         }) { index, item ->
@@ -860,15 +867,6 @@ fun HomeScreen(
                                         Modifier
                                             .padding(horizontal = 15.dp),
                                 ) {
-                                    if (index == 0) {
-                                        // The header's own height plus 8dp, so the first section does not
-                                        // sit right under the chips.
-                                        Spacer(
-                                            Modifier.height(
-                                                with(LocalDensity.current) { topAppBarHeightPx.toDp() } + 8.dp,
-                                            ),
-                                        )
-                                    }
                                     // Android drops the 8dp over each section's title: the list's own 8dp
                                     // spacing already separates it from the shelf above.
                                     if (getPlatform() != Platform.Android) Spacer(modifier = Modifier.height(8.dp))
